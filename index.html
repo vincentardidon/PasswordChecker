@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f7f8" />
+    <meta
+      name="description"
+      content="Check a password against clear format rules. Everything runs locally in your browser."
+    />
+    <title>Password Pattern Checker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#main" aria-label="Pattern, home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M7.5 10V7.75a4.5 4.5 0 0 1 9 0V10" />
+              <rect x="5" y="10" width="14" height="11" rx="3" />
+              <path d="M12 14v3" />
+            </svg>
+          </span>
+          <span>pattern<span class="brand-period">.</span></span>
+        </a>
+        <div class="local-note"><span class="status-dot"></span> Private by design</div>
+      </header>
+
+      <section class="intro" id="main" aria-labelledby="page-title">
+        <div class="eyebrow"><span class="eyebrow-line"></span> PASSWORD CHECKER</div>
+        <h1 id="page-title">A stronger start<br />begins with a <span>pattern.</span></h1>
+        <p class="intro-copy">
+          Check your password against a few clear rules. Your input stays in this browser and is never saved.
+        </p>
+      </section>
+
+      <section class="checker-card" aria-label="Password pattern checker">
+        <div class="card-topline">
+          <div>
+            <h2>Check your password</h2>
+            <p>Meet every requirement to pass.</p>
+          </div>
+          <span class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 3 19 6v5c0 4.6-3 8-7 10-4-2-7-5.4-7-10V6l7-3Z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+          </span>
+        </div>
+
+        <form id="checker-form" novalidate>
+          <label class="field-label" for="password">Your password</label>
+          <div class="input-wrap" id="input-wrap">
+            <svg class="input-lock" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="5" y="10" width="14" height="11" rx="3" />
+              <path d="M8 10V7.5a4 4 0 1 1 8 0V10M12 14v3" />
+            </svg>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              placeholder="Enter a password to check"
+              autocomplete="new-password"
+              autocapitalize="off"
+              spellcheck="false"
+              aria-describedby="privacy-note result-message"
+              aria-invalid="false"
+            />
+            <button class="visibility-button" id="visibility-button" type="button" aria-label="Show password" aria-pressed="false">
+              <svg class="eye-open" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z" />
+                <circle cx="12" cy="12" r="2.5" />
+              </svg>
+            </button>
+          </div>
+          <div class="input-meta">
+            <span id="privacy-note"><span class="tiny-lock" aria-hidden="true">●</span> Checked locally. Never stored.</span>
+            <span id="character-count" aria-live="polite">0 characters</span>
+          </div>
+
+          <div class="requirements-heading">
+            <span>REQUIREMENTS</span>
+            <span id="requirements-count">0 of 5 met</span>
+          </div>
+          <ul class="requirements" id="requirements" aria-label="Password requirements">
+            <li class="requirement" data-rule="length">
+              <span class="rule-icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m3.5 8 3 3 6-6" /></svg></span>
+              <span>At least <strong>8 characters</strong></span>
+              <span class="rule-state">Needed</span>
+            </li>
+            <li class="requirement" data-rule="uppercase">
+              <span class="rule-icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m3.5 8 3 3 6-6" /></svg></span>
+              <span>One uppercase letter <strong>A–Z</strong></span>
+              <span class="rule-state">Needed</span>
+            </li>
+            <li class="requirement" data-rule="lowercase">
+              <span class="rule-icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m3.5 8 3 3 6-6" /></svg></span>
+              <span>One lowercase letter <strong>a–z</strong></span>
+              <span class="rule-state">Needed</span>
+            </li>
+            <li class="requirement" data-rule="digit">
+              <span class="rule-icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m3.5 8 3 3 6-6" /></svg></span>
+              <span>One number <strong>0–9</strong></span>
+              <span class="rule-state">Needed</span>
+            </li>
+            <li class="requirement" data-rule="special">
+              <span class="rule-icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m3.5 8 3 3 6-6" /></svg></span>
+              <span>One special character <strong>! @ # $</strong></span>
+              <span class="rule-state">Needed</span>
+            </li>
+          </ul>
+
+          <div class="allowed-note">
+            <span class="info-icon" aria-hidden="true">i</span>
+            <span>Only letters, numbers, and <strong>! @ # $</strong> are allowed.</span>
+          </div>
+
+          <div class="result-panel" id="result-panel" data-state="idle" aria-live="polite" aria-atomic="true">
+            <span class="result-symbol" id="result-symbol" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none"><path d="M10 6v4m0 3h.01" /><circle cx="10" cy="10" r="8" /></svg>
+            </span>
+            <div>
+              <p class="result-title" id="result-title">Ready when you are</p>
+              <p class="result-copy" id="result-message">Your results will appear here as you type.</p>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <footer class="page-footer">
+        <span><span class="footer-shield" aria-hidden="true">✓</span> Your password never leaves this page.</span>
+        <span>Format checker · Not a security score</span>
+      </footer>
+    </main>
+  </body>
+</html>
